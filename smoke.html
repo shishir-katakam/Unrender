@@ -1,0 +1,18 @@
+<script>
+window.onerror=function(msg){document.title='FAIL '+msg};
+setTimeout(async()=>{
+try{
+const check=(ok,k)=>{if(!ok)throw Error(k)};
+check(v.readyState>=2,'player');
+v.muted=true;await v.play();await new Promise(r=>setTimeout(r,500));v.pause();check(v.currentTime>0,'playback');
+check($('source').querySelector('video').readyState>=2,'camera');
+$('source').querySelector('button').click();check(p.shots[0].use,'link');
+seek(32);$('split').click();check(p.shots.length===4,'split');
+$('undo').click();$('join').click();check(p.shots.length===2,'join');$('undo').click();
+$('list').children[1].click();check(active===1,'seek');
+$('add').click();check(p.captions.length===2,'add');
+check(xml().includes('camera003.mp4')&&mlt().includes('playlist')&&srt().includes('Follow the motion'),'outputs');
+document.title=JSON.stringify(['PASS',v.readyState,p.shots.length,innerWidth,document.documentElement.scrollWidth])
+}catch(e){document.title='FAIL '+e.message}
+},1600)
+</script>

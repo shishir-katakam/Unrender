@@ -1,0 +1,45 @@
+Preparing mix.mp4
+Preparing screen0.mp4
+Preparing screen1.mp4
+2 shots detected
+Open fixture/screen/index.html
+Screen cuts [(0, 60, {'file': 'camera002.mp4', 'offset': 31, 'error': 0.07, 'review': True}), (60, 120, {'file': 'camera001.mp4', 'offset': 20, 'error': 0.05, 'review': True})]
+Screen expected 0 source 2 offset 31 actual {'file': 'camera002.mp4', 'offset': 31, 'error': 0.07, 'review': True}
+Screen expected 60 source 1 offset 20 actual {'file': 'camera001.mp4', 'offset': 20, 'error': 0.05, 'review': True}
+Preparing fade.mp4
+Preparing photo0.mp4
+Preparing photo1.mp4
+3 shots detected
+Open fixture/fade/index.html
+fade [(0, 61, None, {'file': 'camera001.mp4', 'offset': 12, 'error': 0.16, 'review': True}), (61, 72, {'start': 61, 'end': 72, 'kind': 'dissolve', 'residual': 0.0067}, {'file': 'effect61.mp4', 'offset': 0, 'review': True, 'error': 0.68}), (72, 132, None, {'file': 'camera002.mp4', 'offset': 32, 'error': 0.29, 'review': True})]
+Preparing wipeleft.mp4
+Preparing photo0.mp4
+Preparing photo1.mp4
+3 shots detected
+Open fixture/wipeleft/index.html
+wipeleft [(0, 61, None, {'file': 'camera001.mp4', 'offset': 12, 'error': 0.16, 'review': True}), (61, 72, {'start': 61, 'end': 72, 'kind': 'wipeleft', 'residual': 0.008}, {'file': 'effect61.mp4', 'offset': 0, 'review': True, 'error': 0.2}), (72, 132, None, {'file': 'camera002.mp4', 'offset': 32, 'error': 0.15, 'review': True})]
+Preparing wiperight.mp4
+Preparing photo0.mp4
+Preparing photo1.mp4
+3 shots detected
+Open fixture/wiperight/index.html
+wiperight [(0, 61, None, {'file': 'camera001.mp4', 'offset': 12, 'error': 0.16, 'review': True}), (61, 72, {'start': 61, 'end': 72, 'kind': 'wiperight', 'residual': 0.0079}, {'file': 'effect61.mp4', 'offset': 0, 'review': True, 'error': 0.23}), (72, 132, None, {'file': 'camera002.mp4', 'offset': 32, 'error': 0.16, 'review': True})]
+Preparing wipeup.mp4
+Preparing photo0.mp4
+Preparing photo1.mp4
+3 shots detected
+Open fixture/wipeup/index.html
+wipeup [(0, 61, None, {'file': 'camera001.mp4', 'offset': 12, 'error': 0.16, 'review': True}), (61, 72, {'start': 61, 'end': 72, 'kind': 'wipeup', 'residual': 0.0057}, {'file': 'effect61.mp4', 'offset': 0, 'review': True, 'error': 0.39}), (72, 132, None, {'file': 'camera002.mp4', 'offset': 32, 'error': 0.2, 'review': True})]
+Preparing wipedown.mp4
+Preparing photo0.mp4
+Preparing photo1.mp4
+3 shots detected
+Open fixture/wipedown/index.html
+wipedown [(0, 61, None, {'file': 'camera001.mp4', 'offset': 12, 'error': 0.17, 'review': True}), (61, 72, {'start': 61, 'end': 72, 'kind': 'wipedown', 'residual': 0.0057}, {'file': 'effect61.mp4', 'offset': 0, 'review': True, 'error': 0.38}), (72, 132, None, {'file': 'camera002.mp4', 'offset': 32, 'error': 0.15, 'review': True})]
+Preparing grade.mp4
+Preparing photo0.mp4
+Preparing photo1.mp4
+1 shots detected
+Open fixture/grade/index.html
+grade [{'start': 0, 'end': 80, 'match': {'file': 'effect0.mp4', 'offset': 0, 'error': 0.98, 'review': True, 'fx': {'flip': True, 'gain': [0.8377, 0.8538, 0.8742], 'bias': [38.345, 36.115, 32.597]}, 'original': 'camera002.mp4', 'sourceIn': 10}, 'use': False, 'transition': None}]
+Fitted error 1.45421875 raw error 67.990234375

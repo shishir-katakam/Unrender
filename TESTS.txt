@@ -1,0 +1,15 @@
+Unrender 0.2.0 | Linux | FFmpeg 7.1.6 | MLT 7.30
+verify.py passed. The initial 216-frame reel recovered 3/3 source IDs and offsets. Node checks edit controls and exported data. MLT rendered the expected frame count with non-silent audio.
+Embedded Qt WebEngine (Chromium) with VP9 proxies, offscreen, 1280 and 390 px frames: playback progressed muted, candidate loaded, source toggle, seek, split, undo, join, cue addition and XML/MLT/SRT generation passed. No horizontal overflow. No visual inspection of browser chrome, download dialogs or audio output. The bundled H.264 decoder was unavailable. Standalone Playwright test unrun.
+native_test.py on generated sample XML passed. Premiere JSX syntax checked only. Neither Premiere nor Resolve executed. Tk picker and Demucs unverified.
+benchmark.py: two Inkscape UI recordings trimmed and recompressed with a known splice. Both file IDs and exact offsets recovered at threshold 13. Five photographic tests use static scikit-learn images with changing counters. A separate mirror and color test used the same assets. These are controlled cases, not natural camera motion or commercial edits.
+showcase: 204 reconstructed frames, mean absolute RGB error 0.593/255 on 16x10 thumbnails. This is not full-resolution similarity. No general accuracy claim.
+
+0.3.0 audio lab | controlled nine-second test with synthetic speech, known speaker turns, stationary tones, noise and a short burst. Correlation is measured against each isolated source. It is not a percentage accuracy. A single recording does not predict performance in the wild. Automatic speaker identity was not validated. Embedded browser test: all five playheads advanced, mute and 34% level recorded. No listening evaluation.
+dialogue correlation 0.863
+music correlation 0.672
+effects correlation 0.775
+ambience correlation 0.812
+Recombined MAE 1.0421682e-05
+Echo recovered {0: 0.6999999999999996, 9600: 0.24999999999999997}
+Mute to MP4 passed
