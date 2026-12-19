@@ -1,0 +1,89 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Unrender • Cut room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#ededed;font:14px system-ui;--lime:#caff62}header,footer,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:16px 3%;border-bottom:1px solid #313235}b{font-size:21px;letter-spacing:-1px}b span,em{color:var(--lime);font-style:normal}small,label{color:#aaadb4;font-size:12px}button,select,input,textarea{background:#292b30;color:inherit;border:1px solid #414248;padding:10px 13px;border-radius:7px;font:inherit;cursor:pointer}button:hover{border-color:var(--lime)}.primary{background:var(--lime);color:#151a0b;font-weight:700}.push{margin-left:auto}main{max-width:1460px;margin:auto;padding:24px 3%}.layout{display:grid;grid-template-columns:2.25fr 1fr;gap:22px}video{width:100%;display:block;aspect-ratio:16/9;background:black;border-radius:10px}aside,section{background:#191a1e;border:1px solid #303135;border-radius:12px;padding:16px;min-width:0}h3{font-size:15px;margin:0 0 14px}aside{overflow:auto;max-height:65vh}.bar{margin-top:14px}#list button{display:block;width:100%;margin:8px 0;text-align:left;line-height:1.8;background:#222328}#list .on{border-color:var(--lime);background:#2a3023}#list small{display:block}section{margin-top:20px}#strip{display:flex;position:relative;gap:2px}#strip button{overflow:hidden;white-space:nowrap;text-align:left;background:#435a8a;border:none;min-width:0;padding:13px 0;text-indent:10px}#strip button.raw{background:#225d51}#strip .on{box-shadow:inset 0 0 0 2px var(--lime)}#needle{position:absolute;top:-5px;bottom:-52px;width:2px;pointer-events:none;background:white}canvas{width:100%;height:40px;background:#203932;border-radius:6px;margin-top:5px}footer{margin-top:15px}code{font-size:14px}textarea{width:100%;resize:vertical;cursor:text}summary{cursor:pointer}#source{margin-top:10px}#source video{max-height:180px}input{width:85px}#status{color:#d1ff91} @media(max-width:760px){.layout{display:block}aside{margin-top:16px;max-height:350px}main{padding:12px}header{gap:6px}button,select{padding:9px}#file{display:none}}
+</style>
+<header><b><span>◩</span> Unrender</b><small id=file></small><div class=push></div><select id=format aria-label="Export format"><option value=mlt>Shotcut · MLT</option><option value=xml>FCP 7 · XML</option><option value=srt>Captions · SRT</option><option value=json>Project · JSON</option></select><button class=primary id=save>Export ↓</button></header>
+<main><div class=layout><div><video id=v controls playsinline preload=auto ></video>
+<div class=bar><button id=prev>−1f</button><button id=next>+1f</button><code id=time></code><div class=push></div><button id=split>Split here</button><button id=join>Join next</button><button id=undo>Undo</button></div>
+</div><aside><h3 id=heading></h3><div id=list></div><div id=source></div></aside></div>
+<section><h3>Timeline <small id=info></small></h3><div id=strip></div><canvas width=1400 height=64 id=wave></canvas>
+<footer><small>Blue · export &nbsp; / &nbsp; Green · camera &nbsp; / &nbsp; Player shows the original export</small><em class=push id=status></em></footer></section>
+<section><details><summary id=ct></summary><div id=caps></div><button id=add>Add cue at playhead</button></details></section>
+<footer><small>Save MLT beside index.html. XML references the original output folder. Import SRT separately. Burned-in text remains in export footage.</small></footer></main>
+<script>
+let p={"fps": 24, "width": 960, "height": 540, "shots": [{"start": 0, "end": 72, "match": {"file": "camera003.mp4", "offset": 12, "error": 1.35, "review": true}, "use": false}, {"start": 72, "end": 144, "match": {"file": "camera001.mp4", "offset": 36, "error": 0.96, "review": true}, "use": false}, {"start": 144, "end": 216, "match": {"file": "camera002.mp4", "offset": 24, "error": 1.31, "review": true}, "use": false}], "files": {"master.mp4": {"label": "Showreel.mp4", "frames": 216}, "camera001.mp4": {"label": "Roll 1.mp4", "frames": 120}, "camera002.mp4": {"label": "Roll 2.mp4", "frames": 120}, "camera003.mp4": {"label": "Roll 3.mp4", "frames": 120}}, "tracks": ["mix.wav"], "captions": [{"start": 0.0, "end": 9.0, "text": "Follow the motion"}], "base": "./", "peaks": [0.96, 1.0, 0.943, 0.947, 0.934, 0.934, 0.926, 0.948, 0.95, 0.922, 0.951, 0.93, 0.901, 0.915, 0.918, 0.911, 0.918, 0.945, 0.958, 0.886, 0.922, 0.935, 0.91, 0.931, 0.926, 0.914, 0.933, 0.927, 0.927, 0.918, 0.898, 0.902, 0.91, 0.896, 0.915, 0.918, 0.941, 0.954, 0.922, 0.914, 0.901, 0.918, 0.921, 0.914, 0.929, 0.95, 0.93, 0.909, 0.929, 0.921, 0.935, 0.93, 0.918, 0.904, 0.917, 0.917, 0.901, 0.911, 0.925, 0.935, 0.929, 0.937, 0.943, 0.913, 0.914, 0.951, 0.963, 0.935, 0.929, 0.919, 0.925, 0.929, 0.931, 0.919, 0.93, 0.934, 0.933, 0.929, 0.921, 0.926, 0.923, 0.917, 0.918, 0.923, 0.922, 0.942, 0.927, 0.915, 0.922, 0.923, 0.921, 0.922, 0.938, 0.946, 0.918, 0.941, 0.9, 0.918, 0.922, 0.934, 0.918, 0.938, 0.909, 0.919, 0.917, 0.922, 0.9, 0.913, 0.905, 0.925, 0.921, 0.918, 0.923, 0.925, 0.939, 0.938, 0.929, 0.908, 0.933, 0.905, 0.941, 0.926, 0.93, 0.95, 0.93, 0.917, 0.909, 0.892, 0.921, 0.898, 0.896, 0.921, 0.919, 0.937, 0.934, 0.913, 0.9, 0.904, 0.918, 0.934, 0.904, 0.917, 0.915, 0.927, 0.918, 0.935, 0.931, 0.934, 0.927, 0.931, 0.947, 0.917, 0.946, 0.941, 0.93, 0.93, 0.913, 0.938, 0.919, 0.913, 0.931, 0.93, 0.931, 0.925, 0.911, 0.914, 0.939, 0.921, 0.951, 0.915, 0.929, 0.927, 0.915, 0.91, 0.918, 0.927, 0.927, 0.93, 0.942, 0.923, 0.915, 0.908, 0.935, 0.935, 0.922, 0.93, 0.93, 0.925, 0.917, 0.91, 0.898, 0.923, 0.918, 0.91, 0.915, 0.908, 0.922, 0.922, 0.918, 0.918, 0.923, 0.919, 0.934, 0.914, 0.945, 0.927, 0.917, 0.915, 0.918, 0.911, 0.921, 0.934, 0.904, 0.925, 0.921, 0.915, 0.909, 0.915, 0.922, 0.918, 0.915, 0.921, 0.917, 0.926, 0.935, 0.934, 0.917, 0.918, 0.925, 0.935, 0.93, 0.926, 0.934, 0.935, 0.934, 0.935, 0.919, 0.945, 0.938, 0.926, 0.923, 0.915, 0.91, 0.901, 0.901, 0.931, 0.918, 0.947, 0.919, 0.915, 0.909, 0.908, 0.937, 0.933, 0.931, 0.929, 0.906, 0.917, 0.904, 0.902, 0.937, 0.927, 0.937, 0.939, 0.933, 0.911, 0.934, 0.931, 0.935, 0.917, 0.918, 0.913, 0.901, 0.909, 0.913, 0.909, 0.91, 0.902, 0.896, 0.897, 0.901, 0.93, 0.934, 0.929, 0.919, 0.918, 0.914, 0.93, 0.931, 0.915, 0.914, 0.915, 0.947, 0.945, 0.923, 0.935, 0.911, 0.926, 0.91, 0.921, 0.919, 0.935, 0.921, 0.917, 0.934, 0.931, 0.923, 0.905, 0.911, 0.904, 0.908, 0.902, 0.908, 0.91, 0.915, 0.905, 0.934, 0.934, 0.927, 0.914, 0.933, 0.938, 0.905, 0.901, 0.935, 0.901, 0.921, 0.922, 0.926, 0.927, 0.935, 0.933, 0.933, 0.934, 0.922, 0.918, 0.926, 0.91, 0.923, 0.927, 0.929, 0.938, 0.915, 0.934, 0.927, 0.919, 0.919, 0.901, 0.931, 0.896, 0.902, 0.941, 0.927, 0.93, 0.925, 0.943, 0.942, 0.945, 0.943, 0.925, 0.91, 0.898, 0.906, 0.909, 0.934, 0.931, 0.915, 0.931, 0.934, 0.906, 0.927, 0.938, 0.91, 0.91, 0.926, 0.93, 0.91, 0.926, 0.902, 0.922, 0.908, 0.915, 0.905, 0.902, 0.926, 0.915, 0.909, 0.901, 0.919, 0.925, 0.921, 0.9, 0.906, 0.93, 0.917, 0.909, 0.911, 0.915, 0.917, 0.914, 0.91, 0.911, 0.919, 0.919, 0.934, 0.935, 0.933, 0.926, 0.929, 0.935, 0.946, 0.934, 0.908, 0.913, 0.933, 0.908, 0.893, 0.908, 0.937, 0.939, 0.931, 0.93, 0.905, 0.905, 0.922, 0.929, 0.938, 0.919, 0.929, 0.913, 0.938, 0.906, 0.93, 0.934, 0.931, 0.921, 0.919, 0.911, 0.933, 0.935, 0.927, 0.908, 0.892, 0.918, 0.919, 0.906, 0.913, 0.915, 0.917, 0.934, 0.934, 0.914, 0.917, 0.919, 0.915, 0.91, 0.904, 0.929, 0.925, 0.914, 0.897, 0.905, 0.901, 0.913, 0.913, 0.911, 0.911, 0.91, 0.911, 0.913, 0.917, 0.915, 0.913, 0.918, 0.913, 0.908, 0.913, 0.923, 0.923, 0.926, 0.919, 0.918, 0.913, 0.917, 0.917, 0.915, 0.91, 0.906, 0.934, 0.935, 0.922, 0.923, 0.911, 0.918, 0.919, 0.919, 0.915, 0.921, 0.921, 0.935, 0.931, 0.934, 0.905, 0.908, 0.914, 0.915, 0.914, 0.913, 0.915, 0.917, 0.917, 0.917, 0.91, 0.91, 0.918, 0.914, 0.917, 0.913, 0.919, 0.917, 0.921, 0.913, 0.915, 0.914, 0.919, 0.927, 0.927, 0.922, 0.921, 0.897, 0.923, 0.915, 0.919, 0.915, 0.919, 0.922, 0.921, 0.913, 0.915, 0.919, 0.921, 0.929, 0.917, 0.917, 0.918, 0.925, 0.925, 0.914, 0.915, 0.919, 0.922, 0.908, 0.906, 0.919, 0.917, 0.913, 0.914, 0.913, 0.91, 0.919, 0.915, 0.918, 0.919, 0.921, 0.917, 0.915, 0.911, 0.914, 0.909, 0.919, 0.919, 0.9, 0.902, 0.922, 0.926, 0.925, 0.911, 0.915, 0.91, 0.913, 0.911, 0.915, 0.917, 0.917, 0.914, 0.91, 0.918, 0.929, 0.918, 0.921, 0.918, 0.922, 0.939, 0.931, 0.915, 0.914, 0.917, 0.917, 0.915, 0.918, 0.918, 0.915, 0.922, 0.921, 0.918, 0.917, 0.918, 0.921, 0.926, 0.925, 0.925, 0.919, 0.918, 0.914, 0.922, 0.919, 0.914, 0.913, 0.919, 0.913, 0.927, 0.922, 0.898, 0.894, 0.884, 0.872, 0.857, 0.848, 0.839, 0.82, 0.816, 0.798, 0.791, 0.77, 0.762, 0.746, 0.74, 0.716, 0.724, 0.709, 0.7, 0.683, 0.672, 0.662, 0.657, 0.639, 0.639, 0.614, 0.609, 0.589, 0.585, 0.568, 0.561, 0.535, 0.532, 0.523, 0.51, 0.495, 0.487, 0.465, 0.461, 0.452, 0.441, 0.428, 0.42, 0.406, 0.395, 0.384, 0.374, 0.359, 0.347, 0.337, 0.325, 0.314, 0.301, 0.288, 0.279, 0.264, 0.252, 0.242, 0.23, 0.222, 0.209, 0.197, 0.185, 0.174, 0.164, 0.152, 0.136, 0.127, 0.115, 0.106, 0.091, 0.081, 0.069, 0.057, 0.046, 0.034, 0.021, 0.012], "webm": true};
+const $=id=>document.getElementById(id),v=$('v'),f=p.fps,N=p.files['master.mp4'].frames,historyStack=[];
+let active=-1;
+v.src=p.webm?'review.webm':'review.mp4';
+const frame=()=>Math.min(N-1,Math.floor(v.currentTime*f+.001)),seek=x=>{v.currentTime=Math.max(0,Math.min(x,N-1))/f;tick()},pad=x=>('0'+x).slice(-2),tc=x=>[Math.floor(x/f/3600),Math.floor(x/f/60)%60,Math.floor(x/f)%60,x%f].map(pad).join(':');
+$('file').textContent=p.files['master.mp4'].label;
+$('info').textContent='  /  '+p.width+' × '+p.height+'  /  '+f+' fps  /  '+tc(N);
+function checkpoint(){historyStack.push(JSON.stringify(p.shots));if(historyStack.length>60)historyStack.shift()}
+function draw(){
+ $('heading').textContent=p.shots.length+' shots  ·  '+p.shots.filter(s=>s.use).length+' linked';
+ $('list').textContent='';$('strip').textContent='';
+ p.shots.forEach((s,i)=>{
+ let m=s.match,b=document.createElement('button'),t=document.createElement('button');
+ b.textContent=String(i+1).padStart(2,'0')+'   '+(m?p.files[m.file].label:s.transition?s.transition.kind:'Master')+'   ·   '+((s.end-s.start)/f).toFixed(2)+'s';
+ let sub=document.createElement('small');sub.textContent=tc(s.start)+'  /  '+(s.use?'Camera linked':m?'Candidate · review':'Export only');b.append(sub);
+ t.style.flex=(s.end-s.start)+' 1 0px';t.textContent=String(i+1).padStart(2,'0');t.className=s.use?'raw':'';
+ b.onclick=()=>seek(s.start);t.onclick=e=>seek(s.start+Math.floor(e.offsetX/t.offsetWidth*(s.end-s.start)));
+ $('list').append(b);$('strip').append(t)});
+ let line=document.createElement('div');line.id='needle';$('strip').append(line);active=-1;tick()
+}
+function tick(){
+ const x=frame();$('time').textContent=tc(x);$('needle').style.left=100*x/N+'%';
+ let i=p.shots.findIndex(s=>x<s.end);if(i===active)return;
+ active=i;let s=p.shots[i],m=s.match;
+ for(let id of ['list','strip'])Array.from($(id).querySelectorAll('button')).forEach((b,j)=>b.classList.toggle('on',i===j));
+ $('join').disabled=i===p.shots.length-1;
+ let panel=$('source');panel.textContent='';
+ if(s.transition){let label=document.createElement('p');label.textContent=s.transition.kind+' · '+(s.end-s.start)+' frames · '+(m?'reconstruction available':'preserved from master');panel.append(label)}
+ if(m&&m.fx){let label=document.createElement('p');label.textContent=(m.fx.flip?'Mirrored · ':'')+'RGB gain '+m.fx.gain.join(' / ')+' · offset '+m.fx.bias.join(' / ');panel.append(label)}
+ if(m){
+ let vid=document.createElement('video');vid.src=p.webm?m.file.slice(0,-4)+".webm":m.file;vid.muted=true;vid.controls=true;vid.onloadedmetadata=()=>vid.currentTime=m.offset/f;
+ let note=document.createElement('p');note.textContent='Source in '+tc(m.offset)+' · pixel error '+m.error+(m.review?' · check match':'');
+ let button=document.createElement('button');button.textContent=s.use?'Restore export footage':'Use reconstruction';button.onclick=()=>{checkpoint();s.use=!s.use;draw()};
+ panel.append(vid,note,button)
+ }
+}
+$('prev').onclick=()=>{v.pause();seek(frame()-1)};$('next').onclick=()=>{v.pause();seek(frame()+1)};
+$('split').onclick=()=>{tick();let s=p.shots[active],x=frame();if(x<=s.start)return;checkpoint();let r=JSON.parse(JSON.stringify(s));r.start=x;if(r.match)r.match.offset+=x-s.start;s.end=x;p.shots.splice(active+1,0,r);draw()};
+$('join').onclick=()=>{tick();if(active+1>=p.shots.length)return;checkpoint();let [s,t]=p.shots.slice(active);p.shots.splice(active,2,{start:s.start,end:t.end,use:false,match:null});draw()};
+$('undo').onclick=()=>{if(historyStack.length){p.shots=JSON.parse(historyStack.pop());draw()}};
+function cues(){
+ $('ct').textContent='Captions · '+p.captions.length+' cues';$('caps').textContent='';
+ p.captions.forEach((c,i)=>{let row=document.createElement('div');row.className='bar';
+ for(let k of ['start','end','text']){let el=document.createElement(k==='text'?'textarea':'input');el.value=c[k];el.setAttribute('aria-label',k);if(k!=='text'){el.type='number';el.step=.01}el.oninput=()=>c[k]=k==='text'?el.value:Number(el.value);row.append(el)}
+ let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{p.captions.splice(i,1);cues()};row.prepend('Seconds',del);$('caps').append(row)})
+}
+$('add').onclick=()=>{p.captions.push({start:frame()/f,end:Math.min(N/f,frame()/f+2),text:''});cues()};
+const clips=()=>p.shots.map(s=>({path:s.use?s.match.file:'master.mp4',a:s.use?s.match.offset:s.start,start:s.start,end:s.end}));
+function mlt(){
+ let paths=Object.keys(p.files).concat(p.tracks);
+ return '<?xml version="1.0" encoding="utf-8"?><mlt><profile width="'+p.width+'" height="'+p.height+'" progressive="1" frame_rate_num="'+f+'" frame_rate_den="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="'+p.width+'" display_aspect_den="'+p.height+'"/>'+
+ paths.map((x,i)=>'<producer id="p'+i+'"><property name="resource">'+x+'</property><property name="mlt_service">avformat</property></producer>').join('')+
+ '<playlist id="video">'+clips().map(s=>'<entry producer="p'+paths.indexOf(s.path)+'" in="'+s.a+'" out="'+(s.a+s.end-s.start-1)+'"/>').join('')+'</playlist>'+
+ p.tracks.map((t,i)=>'<playlist id="a'+i+'"><property name="shotcut:audio">1</property><entry producer="p'+paths.indexOf(t)+'" in="0" out="'+(N-1)+'"/></playlist>').join('')+
+ '<tractor><track producer="video"/>'+p.tracks.map((t,i)=>'<track producer="a'+i+'" hide="video"/>').join('')+p.tracks.map((t,i)=>'<transition><property name="mlt_service">mix</property><property name="a_track">0</property><property name="b_track">'+(i+1)+'</property><property name="always_active">1</property><property name="sum">1</property></transition>').join('')+'</tractor></mlt>'
+}
+function xml(){
+ let rate='<rate><timebase>'+f+'</timebase><ntsc>FALSE</ntsc></rate>',size='<width>'+p.width+'</width><height>'+p.height+'</height>',serial=0;
+ function clip(path,start,end,a,audio=false){
+ let id=++serial,d=p.files[path]?.frames||N;
+ return '<clipitem id="clip'+id+'"><name>'+path+'</name><duration>'+d+'</duration>'+rate+'<start>'+start+'</start><end>'+end+'</end><in>'+a+'</in><out>'+(a+end-start)+'</out><file id="file'+id+'"><name>'+path+'</name><pathurl>'+p.base.replace(/&/g,'&amp;')+path+'</pathurl>'+rate+'<duration>'+d+'</duration><media>'+(audio?'<audio><samplecharacteristics><depth>16</depth><samplerate>48000</samplerate></samplecharacteristics><channelcount>2</channelcount></audio>':'<video><samplecharacteristics>'+rate+size+'</samplecharacteristics></video>')+'</media></file>'+(audio?'<sourcetrack><mediatype>audio</mediatype><trackindex>1</trackindex></sourcetrack>':'')+'</clipitem>'
+ }
+ return '<?xml version="1.0"?><!DOCTYPE xmeml><xmeml version="5"><sequence><name>Unrender</name><duration>'+N+'</duration>'+rate+'<media><video><format><samplecharacteristics>'+rate+size+'</samplecharacteristics></format><track>'+clips().map(s=>clip(s.path,s.start,s.end,s.a)).join('')+'</track></video><audio>'+p.tracks.map(t=>'<track>'+clip(t,0,N,0,true)+'</track>').join('')+'</audio></media></sequence></xmeml>'
+}
+function srt(){
+ let stamp=t=>new Date(Math.round(t*1000)).toISOString().slice(11,23).replace('.',',');
+ return [...p.captions].sort((a,b)=>a.start-b.start).map((c,i)=>(i+1)+'\n'+stamp(c.start)+' --> '+stamp(c.end)+'\n'+c.text+'\n').join('\n')
+}
+$('save').onclick=()=>{
+ let ext=$('format').value;
+ if(ext==='srt'&&(!p.captions.length||p.captions.some(c=>c.start<0||c.start>=c.end||c.end>N/f||!c.text.trim()))){$('status').textContent='Check cue text and times';return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([{mlt,xml,srt,json:()=>JSON.stringify(p,null,2)}[ext]()],{type:'application/octet-stream'}));a.download='Unrender.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('status').textContent='Export requested · '+ext.toUpperCase()
+};
+draw();cues();v.ontimeupdate=tick;v.onseeked=tick;
+let w=$('wave'),ctx=w.getContext('2d');ctx.fillStyle='#72d7b3';(p.peaks||[]).forEach((x,i)=>ctx.fillRect(i*2,32-31*x,1.6,Math.max(1,x*62)));w.hidden=!p.tracks.length;w.onclick=e=>seek(Math.floor(N*e.offsetX/w.offsetWidth));
+</script></html>
